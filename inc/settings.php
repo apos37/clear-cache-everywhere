@@ -236,6 +236,10 @@ class Settings {
      * @return array
      */
     public function get_settings_fields( $return_keys_only = false ) {
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
         // Defaults and Hosting
         $fields = [
             [
@@ -379,6 +383,7 @@ class Settings {
                 'sanitize' => 'sanitize_text_field',
                 'section'  => 'hosting',
             ],
+            ...Nginx::get_fields(),
             [
                 'key'         => 'cloudflare_cache',
                 'title'       => __( 'Cloudflare Cache', 'clear-cache-everywhere' ),

@@ -3,7 +3,7 @@
  * Plugin Name:         Clear Cache Everywhere
  * Plugin URI:          https://pluginrx.com/plugin/clear-cache-everywhere/
  * Description:         Instantly clear all cache sources including WP cache, hosting cache, transients, sessions, and browser cache.
- * Version:             1.2.5.2
+ * Version:             1.2.6
  * Requires at least:   6.0
  * Requires PHP:        7.4
  * Author:              PluginRx
@@ -81,6 +81,7 @@ require_once CCEVERYWHERE_INCLUDES_ABSPATH . 'common.php';
 require_once CCEVERYWHERE_INCLUDES_ABSPATH . 'admin-bar.php';
 require_once CCEVERYWHERE_INCLUDES_ABSPATH . 'clear-cache.php';
 require_once CCEVERYWHERE_INCLUDES_ABSPATH . 'logs.php';
+require_once CCEVERYWHERE_INCLUDES_ABSPATH . 'nginx.php';
 require_once CCEVERYWHERE_INCLUDES_ABSPATH . 'settings.php';
 
 

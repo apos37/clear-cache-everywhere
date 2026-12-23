@@ -2,9 +2,9 @@
 Contributors: apos37
 Tags: cache, clear cache, flush cache, performance, admin bar
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5.2
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -40,6 +40,7 @@ The following clearing actions are available:
 - **Cookies** – Removes site-related browser cookies set by WordPress or plugins.
 - **Browser Cache** – Forces browsers to revalidate and reload cached static assets.
 - **Hosting Cache** – Triggers a configured purge endpoint to clear host-level caching.
+- **Nginx Cache** – Purges the current page from the Nginx page cache, or the entire cache from admin screens.
 - **Cloudflare Cache** – Purges all Cloudflare-cached content via the Cloudflare API.
 - **Generic CDN Cache** – Purges cache via a configured CDN endpoint and API key.
 
@@ -121,8 +122,7 @@ Yes! The plugin sends cache-control headers to prompt browsers to reload updated
 
 = Can I add custom cache clearing actions? =
 Yes. Developers can hook into the clearing process to add custom actions or settings. Full developer documentation is available here:
-
-https://pluginrx.com/docs/plugin/clear-cache-everywhere/
+[https://pluginrx.com/docs/plugin/clear-cache-everywhere/](https://pluginrx.com/docs/plugin/clear-cache-everywhere/)
 
 = Is there a function to trigger clearing cache everywhere? =
 Yes! A helper function is available for you to use: `cceverywhere_clear_all( $log_results = false )`. 
@@ -148,6 +148,13 @@ https://youtu.be/C5ySHT1jyjU
 1. Settings page and admin bar button.
 
 == Changelog ==
+= 1.2.6 =
+* Update: Added native Nginx page cache clearing
+* Update: The admin bar Clear Cache button now clears only the current page from the Nginx cache when used on the front end or while editing
+* Update: The Nginx Helper integration now clears only the current page when using Clear Cache on the front end or while editing
+* Update: Added an option to automatically purge updated posts, pages, and comments (off by default)
+* Fix: Prevented a possible fatal error on the front end when WordPress plugin functions were not loaded
+
 = 1.2.5.2 =
 * Update: Added a "Delete All Data on Uninstall" option in a new Advanced panel. When enabled, deleting the plugin removes its settings, last results, logs table, and scheduled cleanup
 * Update: Added How-To Guide, Developer Docs, and Support buttons and the plugin version to the right side of the Settings subheader

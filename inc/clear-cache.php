@@ -563,6 +563,25 @@ class Clear {
 
 
     /**
+     * Clear the Nginx page cache for the current page or the whole site
+     *
+     * @return array
+     */
+    public function clear_nginx_cache() {
+        $url = Nginx::get_admin_bar_page_url();
+        if ( '' === $url ) {
+            return [ 'status' => 'info', 'error_message' => 'This content is not published, so there is no cached page to clear.' ];
+        }
+
+        $result = Nginx::purge( $url ?? home_url( '/*' ) );
+        if ( $url && 'success' === $result[ 'status' ] ) {
+            $result[ 'error_message' ] = 'Cleared ' . $url;
+        }
+        return $result;
+    } // End clear_nginx_cache()
+
+
+    /**
      * Clear generic CDN cache via purge URL and optional API key
      *
      * @return array
@@ -916,11 +935,26 @@ class Clear {
 
 
     /**
-     * Clear Nginx Helper cache
+     * Clear Nginx Helper cache for the current page or the whole site
      *
      * @return array
      */
     public function clear_nginx_helper() {
+        global $nginx_purger;
+
+        $url = Nginx::get_admin_bar_page_url();
+        if ( '' === $url ) {
+            return [ 'status' => 'info', 'error_message' => 'This content is not published, so there is no cached page to clear.' ];
+        }
+
+        if ( $url ) {
+            if ( ! is_object( $nginx_purger ) || ! method_exists( $nginx_purger, 'purge_url' ) ) {
+                return [ 'status' => 'info', 'error_message' => 'Nginx Helper page purge is not available.' ];
+            }
+            $nginx_purger->purge_url( $url );
+            return [ 'status' => 'success', 'error_message' => 'Purge requested for ' . $url ];
+        }
+
         if ( ! has_action( 'rt_nginx_helper_purge_all' ) ) {
             return [ 'status' => 'info', 'error_message' => 'Nginx Helper purge hook not registered.' ];
         }
